@@ -2,11 +2,13 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 import sqlite3
+import os
 
 app = FastAPI(title="Online Store API")
 
 
 def connect():
+    os.makedirs("data", exist_ok=True)
     db = sqlite3.connect("data/store.db")
     db.row_factory = sqlite3.Row
     return db
